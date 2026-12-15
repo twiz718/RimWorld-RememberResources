@@ -1,0 +1,42 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+# One release at a time, so two quick merges cannot claim the same version.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build, package and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$(git tag --points-at HEAD --list 'v[0-9]*')" ]; then
+            echo "This commit is already released."
+            exit 0
+          fi
+          version="$(bash .github/scripts/next-version.sh)"
+          dotnet build Source/RememberResources.csproj -c Release -p:Version="$version"
+
+          mkdir -p dist/RememberResources
+          cp -r About 1.7 LICENSE dist/RememberResources/
+          sed -i "s|<modVersion>.*</modVersion>|<modVersion>$version</modVersion>|" dist/RememberResources/About/About.xml
+          (cd dist && zip -r "RememberResources-$version.zip" RememberResources)
+
+          gh release create "v$version" "dist/RememberResources-$version.zip" \
+            --target "$GITHUB_SHA" --title "v$version" --generate-notes

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+    <name>Remember Resources</name>
+    <author>twiz718</author>
+    <modVersion>0.0.0</modVersion>
+    <packageId>twiz718.RememberResources</packageId>
+    <description>Remembers which categories are expanded in the categorized resource list and restores them after loading a save or restarting the game.</description>
+    <supportedVersions>
+        <li>1.7</li>
+    </supportedVersions>
+    <modDependencies>
+        <li>
+            <packageId>brrainz.harmony</packageId>
+            <displayName>Harmony</displayName>
+            <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+        </li>
+    </modDependencies>
+    <loadAfter>
+        <li>brrainz.harmony</li>
+        <li>ludeon.rimworld</li>
+    </loadAfter>
+</ModMetaData>
