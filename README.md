@@ -8,7 +8,7 @@ Requires [Harmony](https://steamcommunity.com/workshop/filedetails/?id=200946307
 
 ## Install
 
-Download the zip from the latest [release](../../releases/latest), extract it into
+Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3856470667), or download the zip from the latest [release](../../releases/latest), extract it into
 `RimWorld/Mods/`, and enable **Remember Resources** below Harmony.
 
 ## Build
