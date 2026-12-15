@@ -3,6 +3,7 @@ name: Release
 on:
   push:
     branches: [main]
+    paths: ['Source/**', 'About/**']
 
 permissions:
   contents: write
