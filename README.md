@@ -19,7 +19,7 @@ Needs the .NET 10 SDK. No game files are required.
 
 ## Releases
 
-Every push to `main` publishes a release. The version bump comes from the commit
+A push to `main` publishes a release when it changes `Source/` or `About/`. The version bump comes from the commit
 messages since the last tag (with squash merging, the pull request title):
 
 | Title                         | Bump  |
